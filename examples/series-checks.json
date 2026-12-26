@@ -1,0 +1,343 @@
+{
+  "status": "passed",
+  "attempts": [
+    {
+      "body_pt": 8,
+      "columns": 3,
+      "pages": 1,
+      "column_depth": [
+        [
+          0.876,
+          0.866,
+          0.911
+        ]
+      ],
+      "issues": [],
+      "warnings": []
+    }
+  ],
+  "paper": "a5",
+  "landscape": true,
+  "page_limit": 1,
+  "columns": 3,
+  "requested_columns": 3,
+  "theme": "ink",
+  "min_pt": 8,
+  "max_pt": 8,
+  "margin_mm": 7,
+  "required": [
+    "Dirichlet",
+    "幂级数"
+  ],
+  "audit": {
+    "counts": {
+      "linked": 9,
+      "partial": 0,
+      "missing": 0
+    },
+    "blocked": [],
+    "items": [
+      {
+        "id": "Q1",
+        "topic": "比值法为什么失效？",
+        "source": "自拟练习 Q1",
+        "needs": [
+          "ratio",
+          "limit-one",
+          "p-test"
+        ],
+        "note": "比较 ∑1/n 与 ∑1/n²。两级数的比值极限都是 1。先定位反例，再用 p 级数分别判断。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "ratio",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.16884
+          },
+          {
+            "key": "limit-one",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.360584
+          },
+          {
+            "key": "p-test",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.446259
+          }
+        ]
+      },
+      {
+        "id": "Q2",
+        "topic": "半径与左右端点",
+        "source": "自拟练习 Q2",
+        "needs": [
+          "power",
+          "radius",
+          "endpoints",
+          "alternating",
+          "p-test"
+        ],
+        "note": "求 ∑(x−2)ⁿ/n 的收敛区间。求出半径后，把两个端点分别代回。左端需要交错判别，右端为调和级数。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "power",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.168986
+          },
+          {
+            "key": "radius",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.251415
+          },
+          {
+            "key": "endpoints",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.404157
+          },
+          {
+            "key": "alternating",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.503416
+          },
+          {
+            "key": "p-test",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.446259
+          }
+        ]
+      },
+      {
+        "id": "Q3",
+        "topic": "误差不超过 0.01",
+        "source": "自拟练习 Q3",
+        "needs": [
+          "alternating",
+          "remainder",
+          "log-interval"
+        ],
+        "note": "用交错调和级数近似 ln 2，求保证误差所需项数。先验单调趋零，再令首个舍弃项不超过误差限。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "alternating",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.503416
+          },
+          {
+            "key": "remainder",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.55433
+          },
+          {
+            "key": "log-interval",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.7786
+          }
+        ]
+      },
+      {
+        "id": "Q4",
+        "topic": "绝对收敛与条件收敛",
+        "source": "自拟练习 Q4",
+        "needs": [
+          "absolute",
+          "p-test",
+          "alternating"
+        ],
+        "note": "判断 ∑(−1)ⁿ/√n 的敛散性。原级数用交错判别，绝对值级数用 p 级数判断。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "absolute",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.401588
+          },
+          {
+            "key": "p-test",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.446259
+          },
+          {
+            "key": "alternating",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.503416
+          }
+        ]
+      },
+      {
+        "id": "Q5",
+        "topic": "有界部分和",
+        "source": "自拟练习 Q5",
+        "needs": [
+          "dirichlet"
+        ],
+        "note": "判断 ∑sin(n)/n 的敛散性。先验证正弦部分和有界，再核对权重单调趋于零。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "dirichlet",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.61764
+          }
+        ]
+      },
+      {
+        "id": "Q6",
+        "topic": "对数级数与逐项求导",
+        "source": "自拟练习 Q6",
+        "needs": [
+          "expansions",
+          "log-interval",
+          "operations",
+          "bench"
+        ],
+        "note": "将 ln(1+x) 的级数逐项求导，比较区间。求导后的收敛半径不变，但端点要重新检验。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "expansions",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.518547
+          },
+          {
+            "key": "log-interval",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.7786
+          },
+          {
+            "key": "operations",
+            "page": 1,
+            "x": 0.663492,
+            "y": 0.819531
+          },
+          {
+            "key": "bench",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.311817
+          }
+        ]
+      },
+      {
+        "id": "LO1",
+        "topic": "通项判别和比较法",
+        "source": "示例目标 1",
+        "needs": [
+          "term",
+          "bench",
+          "compare"
+        ],
+        "note": "通项趋零仅为必要条件。留意正项比较法的不等号方向。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "term",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.169107
+          },
+          {
+            "key": "bench",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.311817
+          },
+          {
+            "key": "compare",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.519358
+          }
+        ]
+      },
+      {
+        "id": "LO2",
+        "topic": "积分估计余项",
+        "source": "示例目标 2",
+        "needs": [
+          "integral"
+        ],
+        "note": "注意上界和下界的积分起点相差 1。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "integral",
+            "page": 1,
+            "x": 0.033333,
+            "y": 0.709701
+          }
+        ]
+      },
+      {
+        "id": "LO3",
+        "topic": "Dirichlet 与 Abel",
+        "source": "示例目标 3",
+        "needs": [
+          "dirichlet",
+          "abel"
+        ],
+        "note": "前者检查部分和有界，后者要求原级数收敛。",
+        "required": true,
+        "state": "linked",
+        "missing": [],
+        "points": [
+          {
+            "key": "dirichlet",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.61764
+          },
+          {
+            "key": "abel",
+            "page": 1,
+            "x": 0.348413,
+            "y": 0.804132
+          }
+        ]
+      }
+    ]
+  },
+  "pages": 1,
+  "body_pt": 8,
+  "column_depth": [
+    [
+      0.876,
+      0.866,
+      0.911
+    ]
+  ]
+}

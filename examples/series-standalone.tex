@@ -1,0 +1,214 @@
+% !TeX program = xelatex
+% UTF-8 | XeLaTeX | Noto Serif CJK SC or xeCJK + Fandol recommended.
+\RequirePackage{fix-cm}
+\documentclass[a5paper,landscape]{article}
+\usepackage[margin=7mm]{geometry}
+\newcommand{\SheetColumns}{3}
+\newcommand{\BodySize}{8}
+\newcommand*{\SheetTheme}{ink} % lecture, lecture-mono, mono, ink
+\usepackage{xcolor,fontspec,amsmath,amssymb,multicol,graphicx,needspace}
+\def\LectureTheme{lecture}\def\GrayTheme{lecture-mono}\def\InkTheme{ink}
+\newif\ifLectureLayout
+\ifx\SheetTheme\LectureTheme\LectureLayouttrue\fi
+\ifx\SheetTheme\GrayTheme\LectureLayouttrue\fi
+\ifLectureLayout
+  \IfFileExists{xeCJK.sty}{
+    \usepackage{xeCJK}
+    \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{
+      \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}
+        {\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}}
+    \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}
+      {\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+  }{
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{
+      \IfFontExistsTF{SimSun}{\setmainfont[AutoFakeBold=2]{SimSun}}{
+        \IfFontExistsTF{Noto Sans CJK SC}{\setmainfont{Noto Sans CJK SC}}{\setmainfont{Latin Modern Roman}}}}
+    \XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus .10em
+  }
+  \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Ligatures=NoCommon]}
+    {\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{\setmonofont{Latin Modern Mono}}}
+\else
+  \IfFileExists{xeCJK.sty}{
+    \usepackage{xeCJK}
+    \IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}
+      {\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}}
+    \setmainfont{Latin Modern Sans}
+  }{
+    \IfFontExistsTF{Noto Sans CJK SC}{\setmainfont{Noto Sans CJK SC}
+      \XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus .15em}
+      {\setmainfont{Latin Modern Sans}}
+  }
+\fi
+% Optional coordinates, never printed. Keep each mark inside its target line.
+\newwrite\SheetStream
+\immediate\openout\SheetStream=\jobname.positions
+\newcommand{\sheetmark}[1]{\ifvmode\leavevmode\fi\pdfsavepos
+  \write\SheetStream{#1 \thepage\space \the\pdflastxpos\space \the\pdflastypos\space
+  \number\paperwidth\space \number\paperheight}}
+\definecolor{HeadingInk}{HTML}{000000}
+\definecolor{TermInk}{HTML}{000000}
+\definecolor{CautionInk}{HTML}{000000}
+\definecolor{MarkBg}{HTML}{DADADA}
+\definecolor{CautionBg}{HTML}{EFEFEF}
+\definecolor{FrameInk}{HTML}{555555}
+\definecolor{TableInk}{HTML}{111111}
+\definecolor{CodeKeyword}{HTML}{111111}
+\definecolor{CodeFunction}{HTML}{111111}
+\definecolor{CodeNumber}{HTML}{111111}
+\definecolor{CodeString}{HTML}{111111}
+\definecolor{CodeComment}{HTML}{444444}
+\ifx\SheetTheme\LectureTheme
+  \definecolor{HeadingInk}{HTML}{DD0610}
+  \colorlet{CautionInk}{HeadingInk}
+  \definecolor{MarkBg}{HTML}{FFFF00}
+  \definecolor{CautionBg}{HTML}{FFF5E6}
+  \definecolor{FrameInk}{HTML}{D99725}
+  \definecolor{TableInk}{HTML}{1134A2}
+  \definecolor{CodeKeyword}{HTML}{AC4200}
+  \definecolor{CodeFunction}{HTML}{86199D}
+  \definecolor{CodeNumber}{HTML}{175183}
+  \definecolor{CodeString}{HTML}{137120}
+  \definecolor{CodeComment}{HTML}{535C63}
+\fi
+\ifx\SheetTheme\InkTheme
+  \definecolor{HeadingInk}{HTML}{183D65}
+  \definecolor{TermInk}{HTML}{00675C}
+  \definecolor{CautionInk}{HTML}{933020}
+\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\multicolsep}{0pt}
+\setlength{\tabcolsep}{1.5pt}
+\newlength{\BodyUnit}
+\newlength{\CodeIndent}
+\ifLectureLayout
+  \setlength{\BodyUnit}{\BodySize bp}
+  \setlength{\columnsep}{1.8mm}
+  \setlength{\columnseprule}{0pt}
+  \setlength{\topskip}{\BodyUnit}
+  \newcommand{\sheetfont}{\fontsize{\BodyUnit}{1.075\BodyUnit}\selectfont
+    \lineskip=.25pt\relax}
+  \newcommand{\topic}[1]{\par\Needspace{1.9\baselineskip}\noindent
+    {\color{HeadingInk}\bfseries #1}\nobreak\hspace{.48em}\ignorespaces}
+  \newcommand{\keyterm}[1]{\leavevmode{\setlength{\fboxsep}{0pt}%
+    \colorbox{MarkBg}{\color{TermInk}\bfseries\kern.08em #1\kern.08em}}\kern.18em\ignorespaces}
+  \newcommand{\pitfall}[1]{{\color{CautionInk}\bfseries #1}\kern.3em\ignorespaces}
+\else
+  \setlength{\BodyUnit}{\BodySize pt}
+  \setlength{\columnsep}{2.5mm}
+  \setlength{\columnseprule}{.18pt}
+  \newcommand{\sheetfont}{\fontsize{\BodyUnit}{1.34\BodyUnit}\selectfont}
+  \newcommand{\topic}[1]{\par\Needspace{4\baselineskip}\addvspace{.55\BodyUnit}
+    \hrule height .45pt\nobreak\vskip .2\BodyUnit
+    {\fontsize{1.28\BodyUnit}{1.6\BodyUnit}\selectfont\color{HeadingInk}\bfseries #1\par}\nobreak}
+  \newcommand{\keyterm}[1]{{\fontsize{1.07\BodyUnit}{1.34\BodyUnit}\selectfont\color{TermInk}\bfseries #1}\enspace}
+  \newcommand{\pitfall}[1]{{\color{CautionInk}\bfseries !\enspace #1}\enspace}
+\fi
+\newcommand{\sheetbody}{\sheetfont\settowidth{\CodeIndent}{\texttt{0000}}%
+  \abovedisplayskip=1pt \belowdisplayskip=1pt
+  \abovedisplayshortskip=1pt \belowdisplayshortskip=1pt}
+% Full-width, wrapping caution. The optional first argument sets its label.
+\newcommand{\warningline}[2][易错]{\par\noindent\begingroup
+  \setlength{\fboxsep}{.35pt}%
+  \colorbox{CautionBg}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \raggedright\strut\pitfall{#1}#2\strut}}\par\endgroup}
+\newcommand{\sheetdata}[1]{{\color{TableInk}#1}}
+% Short code lines. The optional argument is a number of four-space indents.
+\newcommand{\pyline}[2][0]{\par\noindent\hspace*{#1\CodeIndent}{\ttfamily #2}\par}
+\newcommand{\pykw}[1]{{\color{CodeKeyword}#1}}
+\newcommand{\pyfn}[1]{{\color{CodeFunction}#1}}
+\newcommand{\pynum}[1]{{\color{CodeNumber}#1}}
+\newcommand{\pystr}[1]{{\color{CodeString}#1}}
+\newcommand{\pycomment}[1]{\hfill{\color{CodeComment}\#\,{\normalfont #1}}}
+\newcommand{\worked}[1]{\par\noindent\begingroup
+  \setlength{\fboxrule}{.32pt}\setlength{\fboxsep}{1pt}%
+  \fcolorbox{FrameInk}{white}{\parbox[t]{\dimexpr\linewidth-2\fboxrule-2\fboxsep\relax}{%
+    \raggedright #1}}\par\endgroup}
+\newenvironment{sheetcols}[1]{\begin{multicols}{#1}\raggedcolumns\raggedright}
+  {\end{multicols}}
+\begin{document}
+\sheetbody
+% BEGIN CONTENT
+% Standalone body for the bundled builder. Recommended A5 landscape, 8 pt.
+{\fontsize{14}{17}\selectfont\bfseries 无穷级数\quad Infinite Series}
+\hfill{\bfseries CALCULUS\quad / \quad 01}\par
+\vspace{1.2mm}
+检查通项 \(\to\) 看符号 \(\to\) 选判别法。\quad 阶乘看比值，整体 \(n\) 次幂看根值，幂级数另验端点。\par
+\vspace{1.4mm}
+\begin{sheetcols}{\SheetColumns}
+\topic{\sheetmark{term}01\quad 检查通项\enspace Term test}
+设 \(S_N=\sum_{n=1}^{N}a_n\)。若 \(S_N\to S\in\mathbb R\)，则
+\(a_n=S_n-S_{n-1}\to0\)。\par
+\keyterm{逆否} \(a_n\not\to0\Rightarrow\sum a_n\) 发散。\par
+\(a_n\to0\) 仍需判断，反例为 \(\sum 1/n\)。\par
+\topic{\sheetmark{bench}02\quad 基准级数\enspace Benchmarks}
+\keyterm{等比} \(a\ne0\) 时收敛 \(\iff |r|<1\)。\par
+\(\displaystyle\sum_{n=0}^\infty ar^n=\frac{a}{1-r}\quad(|r|<1)\)\par
+首项从 \(n=k\) 起，分子换为 \(ar^k\)。\par
+\sheetmark{p-test}\keyterm{\(p\)-级数} \(\sum_{n=1}^{\infty}n^{-p}\) 收敛 \(\iff p>1\)。\par
+\keyterm{对数型} \(\sum_{n=2}^{\infty}\frac1{n(\ln n)^p}\) 同样看 \(p>1\)。\par
+\topic{\sheetmark{compare}03\quad 比较法\enspace Comparison}
+最终 \(0\le a_n\le b_n\) 时，有\par
+\(\sum b_n\) 收敛 \(\Rightarrow\sum a_n\) 收敛。\par
+\(\sum a_n\) 发散 \(\Rightarrow\sum b_n\) 发散。\par
+\keyterm{极限比较} 最终 \(a_n,b_n>0\)，且\par
+\(0<\lim a_n/b_n<\infty\Rightarrow\) 两级数同敛散。\par
+比值趋于 \(0\) 或 \(\infty\) 时改用单向比较。\par
+\topic{\sheetmark{integral}04\quad 积分法\enspace Integral}
+\(a_n=f(n)\)，\(f\) 在 \([m,\infty)\) 连续、非负且递减。则 \(\sum_{n=m}^\infty a_n\) 与
+\(\int_m^\infty f(x)\,dx\) 同敛散。\par
+收敛时，令 \(R_N=\sum_{n>N}a_n\)，\(N\ge m\)。\par
+\(\displaystyle\int_{N+1}^\infty f(x)\,dx\le R_N\le\int_N^\infty f(x)\,dx\)。\par
+\columnbreak
+\topic{\sheetmark{ratio}05\quad 比值与根值\enspace Ratio / Root}
+\keyterm{比值} \(L=\lim |a_{n+1}/a_n|\)，要求 \(a_n\) 最终非零。遇阶乘先约分。\par
+\keyterm{根值} \(L=\lim\sqrt[n]{|a_n|}\)，适合 \((b_n)^n\)。\par
+两法各自的极限存在时，按下表判断。\par
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+\(L<1\)& \(L=1\)& \(L>1\) 或 \(+\infty\)\\
+绝对收敛 & 无法判断 & 发散\\
+\hline
+\end{tabular*}\par
+\smallskip
+\sheetmark{limit-one}\pitfall{边界} \(1/n\) 与 \(1/n^2\) 都给 \(L=1\)，敛散不同。\par
+\topic{\sheetmark{absolute}06\quad 变号项\enspace Signed series}
+\keyterm{绝对收敛} \(\sum |a_n|<\infty\Rightarrow\sum a_n\) 收敛。\par
+\keyterm{条件收敛} \(\sum a_n\) 收敛且 \(\sum |a_n|\) 发散。\par
+仅知绝对值级数发散，原级数仍需判断。\par
+\sheetmark{alternating}\keyterm{Leibniz} \(b_n\ge0\)，最终单调递减至 \(0\)，则 \(\sum(-1)^{n-1}b_n\) 收敛。\par
+\sheetmark{remainder}进入单调段后，\(|S-S_N|\le b_{N+1}\)。余项非零时与首个被舍弃的非零项同号。\par
+\topic{\sheetmark{dirichlet}07\quad 有界部分和\enspace Dirichlet}
+若 \(\left|\sum_{k=1}^n u_k\right|\le M\) 对一切 \(n\) 成立，且 \(v_n\searrow0\)，则
+\(\sum u_nv_n\) 收敛。\par
+\keyterm{典型信号} \(u_n=\sin(n\theta)\)，
+\(\theta\notin2\pi\mathbb Z\)。由等比和得\par
+\(\displaystyle\left|\sum_{k=1}^n e^{ik\theta}\right|\le\frac{2}{|1-e^{i\theta}|}\)。\par
+取虚部可知正弦部分和有界。\par
+\sheetmark{abel}\keyterm{Abel} 若 \(\sum u_n\) 收敛且 \(v_n\) 单调有界，则 \(\sum u_nv_n\) 收敛，\(v_n\) 不必趋于 \(0\)。\par
+\columnbreak
+\topic{\sheetmark{power}08\quad 幂级数\enspace Power series}
+\(\displaystyle\sum_{n=0}^\infty c_n(x-a)^n\)，中心为 \(a\)。\par
+\sheetmark{radius}\keyterm{半径} \(R=1/\limsup\sqrt[n]{|c_n|}\)。\par
+分母为 \(0\) 时 \(R=\infty\)，为 \(\infty\) 时 \(R=0\)。\par
+若 \(c_n\) 最终非零且极限存在，也可用
+\(R=\lim|c_n/c_{n+1}|\)。\par
+\keyterm{内部} \(|x-a|<R\Rightarrow\) 绝对收敛。\par
+\keyterm{外部} \(|x-a|>R\Rightarrow\) 发散。\par
+\sheetmark{endpoints}\pitfall{两端} \(0<R<\infty\) 时分别代回原级数。\par
+\(x=a-R\) 看 \(\sum c_n(-R)^n\)。\par
+\(x=a+R\) 看 \(\sum c_n R^n\)。\par
+\(R=0\) 仅中心收敛，\(R=\infty\) 全实轴收敛。\par
+\topic{\sheetmark{expansions}09\quad 展开式\enspace Maclaurin}
+\(\displaystyle e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\quad(x\in\mathbb R)\)\par
+\(\displaystyle\sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!}\quad(x\in\mathbb R)\)\par
+\(\displaystyle\cos x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!}\quad(x\in\mathbb R)\)\par
+\(\displaystyle\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}x^n}{n}\)\par
+\sheetmark{log-interval}区间 \((-1,1]\)。左端为负调和，右端为交错调和。\par
+\topic{\sheetmark{operations}10\quad 逐项运算\enspace Operations}
+区间内部可逐项求导、积分。半径不变，端点重验。不定积分记得加常数。\par
+\end{sheetcols}
+% END CONTENT
+\end{document}

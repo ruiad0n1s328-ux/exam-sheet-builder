@@ -1,0 +1,10 @@
+{
+  "paper": "a5",
+  "landscape": true,
+  "columns": 3,
+  "pages": 1,
+  "min_pt": 8,
+  "max_pt": 8,
+  "theme": "ink",
+  "margin_mm": 7
+}

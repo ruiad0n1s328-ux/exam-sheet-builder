@@ -1,0 +1,80 @@
+% Standalone body for the bundled builder. Recommended A5 landscape, 8 pt.
+{\fontsize{14}{17}\selectfont\bfseries 无穷级数\quad Infinite Series}
+\hfill{\bfseries CALCULUS\quad / \quad 01}\par
+\vspace{1.2mm}
+检查通项 \(\to\) 看符号 \(\to\) 选判别法。\quad 阶乘看比值，整体 \(n\) 次幂看根值，幂级数另验端点。\par
+\vspace{1.4mm}
+\begin{sheetcols}{\SheetColumns}
+\topic{\sheetmark{term}01\quad 检查通项\enspace Term test}
+设 \(S_N=\sum_{n=1}^{N}a_n\)。若 \(S_N\to S\in\mathbb R\)，则
+\(a_n=S_n-S_{n-1}\to0\)。\par
+\keyterm{逆否} \(a_n\not\to0\Rightarrow\sum a_n\) 发散。\par
+\(a_n\to0\) 仍需判断，反例为 \(\sum 1/n\)。\par
+\topic{\sheetmark{bench}02\quad 基准级数\enspace Benchmarks}
+\keyterm{等比} \(a\ne0\) 时收敛 \(\iff |r|<1\)。\par
+\(\displaystyle\sum_{n=0}^\infty ar^n=\frac{a}{1-r}\quad(|r|<1)\)\par
+首项从 \(n=k\) 起，分子换为 \(ar^k\)。\par
+\sheetmark{p-test}\keyterm{\(p\)-级数} \(\sum_{n=1}^{\infty}n^{-p}\) 收敛 \(\iff p>1\)。\par
+\keyterm{对数型} \(\sum_{n=2}^{\infty}\frac1{n(\ln n)^p}\) 同样看 \(p>1\)。\par
+\topic{\sheetmark{compare}03\quad 比较法\enspace Comparison}
+最终 \(0\le a_n\le b_n\) 时，有\par
+\(\sum b_n\) 收敛 \(\Rightarrow\sum a_n\) 收敛。\par
+\(\sum a_n\) 发散 \(\Rightarrow\sum b_n\) 发散。\par
+\keyterm{极限比较} 最终 \(a_n,b_n>0\)，且\par
+\(0<\lim a_n/b_n<\infty\Rightarrow\) 两级数同敛散。\par
+比值趋于 \(0\) 或 \(\infty\) 时改用单向比较。\par
+\topic{\sheetmark{integral}04\quad 积分法\enspace Integral}
+\(a_n=f(n)\)，\(f\) 在 \([m,\infty)\) 连续、非负且递减。则 \(\sum_{n=m}^\infty a_n\) 与
+\(\int_m^\infty f(x)\,dx\) 同敛散。\par
+收敛时，令 \(R_N=\sum_{n>N}a_n\)，\(N\ge m\)。\par
+\(\displaystyle\int_{N+1}^\infty f(x)\,dx\le R_N\le\int_N^\infty f(x)\,dx\)。\par
+\columnbreak
+\topic{\sheetmark{ratio}05\quad 比值与根值\enspace Ratio / Root}
+\keyterm{比值} \(L=\lim |a_{n+1}/a_n|\)，要求 \(a_n\) 最终非零。遇阶乘先约分。\par
+\keyterm{根值} \(L=\lim\sqrt[n]{|a_n|}\)，适合 \((b_n)^n\)。\par
+两法各自的极限存在时，按下表判断。\par
+\smallskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\hline
+\(L<1\)& \(L=1\)& \(L>1\) 或 \(+\infty\)\\
+绝对收敛 & 无法判断 & 发散\\
+\hline
+\end{tabular*}\par
+\smallskip
+\sheetmark{limit-one}\pitfall{边界} \(1/n\) 与 \(1/n^2\) 都给 \(L=1\)，敛散不同。\par
+\topic{\sheetmark{absolute}06\quad 变号项\enspace Signed series}
+\keyterm{绝对收敛} \(\sum |a_n|<\infty\Rightarrow\sum a_n\) 收敛。\par
+\keyterm{条件收敛} \(\sum a_n\) 收敛且 \(\sum |a_n|\) 发散。\par
+仅知绝对值级数发散，原级数仍需判断。\par
+\sheetmark{alternating}\keyterm{Leibniz} \(b_n\ge0\)，最终单调递减至 \(0\)，则 \(\sum(-1)^{n-1}b_n\) 收敛。\par
+\sheetmark{remainder}进入单调段后，\(|S-S_N|\le b_{N+1}\)。余项非零时与首个被舍弃的非零项同号。\par
+\topic{\sheetmark{dirichlet}07\quad 有界部分和\enspace Dirichlet}
+若 \(\left|\sum_{k=1}^n u_k\right|\le M\) 对一切 \(n\) 成立，且 \(v_n\searrow0\)，则
+\(\sum u_nv_n\) 收敛。\par
+\keyterm{典型信号} \(u_n=\sin(n\theta)\)，
+\(\theta\notin2\pi\mathbb Z\)。由等比和得\par
+\(\displaystyle\left|\sum_{k=1}^n e^{ik\theta}\right|\le\frac{2}{|1-e^{i\theta}|}\)。\par
+取虚部可知正弦部分和有界。\par
+\sheetmark{abel}\keyterm{Abel} 若 \(\sum u_n\) 收敛且 \(v_n\) 单调有界，则 \(\sum u_nv_n\) 收敛，\(v_n\) 不必趋于 \(0\)。\par
+\columnbreak
+\topic{\sheetmark{power}08\quad 幂级数\enspace Power series}
+\(\displaystyle\sum_{n=0}^\infty c_n(x-a)^n\)，中心为 \(a\)。\par
+\sheetmark{radius}\keyterm{半径} \(R=1/\limsup\sqrt[n]{|c_n|}\)。\par
+分母为 \(0\) 时 \(R=\infty\)，为 \(\infty\) 时 \(R=0\)。\par
+若 \(c_n\) 最终非零且极限存在，也可用
+\(R=\lim|c_n/c_{n+1}|\)。\par
+\keyterm{内部} \(|x-a|<R\Rightarrow\) 绝对收敛。\par
+\keyterm{外部} \(|x-a|>R\Rightarrow\) 发散。\par
+\sheetmark{endpoints}\pitfall{两端} \(0<R<\infty\) 时分别代回原级数。\par
+\(x=a-R\) 看 \(\sum c_n(-R)^n\)。\par
+\(x=a+R\) 看 \(\sum c_n R^n\)。\par
+\(R=0\) 仅中心收敛，\(R=\infty\) 全实轴收敛。\par
+\topic{\sheetmark{expansions}09\quad 展开式\enspace Maclaurin}
+\(\displaystyle e^x=\sum_{n=0}^\infty\frac{x^n}{n!}\quad(x\in\mathbb R)\)\par
+\(\displaystyle\sin x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n+1}}{(2n+1)!}\quad(x\in\mathbb R)\)\par
+\(\displaystyle\cos x=\sum_{n=0}^\infty\frac{(-1)^nx^{2n}}{(2n)!}\quad(x\in\mathbb R)\)\par
+\(\displaystyle\ln(1+x)=\sum_{n=1}^\infty\frac{(-1)^{n-1}x^n}{n}\)\par
+\sheetmark{log-interval}区间 \((-1,1]\)。左端为负调和，右端为交错调和。\par
+\topic{\sheetmark{operations}10\quad 逐项运算\enspace Operations}
+区间内部可逐项求导、积分。半径不变，端点重验。不定积分记得加常数。\par
+\end{sheetcols}

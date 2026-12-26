@@ -1,0 +1,145 @@
+% !TeX program = xelatex
+% UTF-8 | XeLaTeX | Noto Serif CJK SC or xeCJK + Fandol recommended.
+\RequirePackage{fix-cm}
+\documentclass[a4paper]{article}
+\usepackage[margin=7mm]{geometry}
+\newcommand{\SheetColumns}{3}
+\newcommand{\BodySize}{6.5}
+\newcommand*{\SheetTheme}{lecture} % lecture, lecture-mono, mono, ink
+\usepackage{xcolor,fontspec,amsmath,amssymb,multicol,graphicx,needspace}
+\def\LectureTheme{lecture}\def\GrayTheme{lecture-mono}\def\InkTheme{ink}
+\newif\ifLectureLayout
+\ifx\SheetTheme\LectureTheme\LectureLayouttrue\fi
+\ifx\SheetTheme\GrayTheme\LectureLayouttrue\fi
+\ifLectureLayout
+  \IfFileExists{xeCJK.sty}{
+    \usepackage{xeCJK}
+    \IfFontExistsTF{SimSun}{\setCJKmainfont[AutoFakeBold=2]{SimSun}}{
+      \IfFontExistsTF{Noto Serif CJK SC}{\setCJKmainfont{Noto Serif CJK SC}}
+        {\setCJKmainfont[BoldFont=FandolSong-Bold.otf]{FandolSong-Regular.otf}}}
+    \IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}
+      {\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{Latin Modern Roman}}}
+  }{
+    \IfFontExistsTF{Noto Serif CJK SC}{\setmainfont{Noto Serif CJK SC}}{
+      \IfFontExistsTF{SimSun}{\setmainfont[AutoFakeBold=2]{SimSun}}{
+        \IfFontExistsTF{Noto Sans CJK SC}{\setmainfont{Noto Sans CJK SC}}{\setmainfont{Latin Modern Roman}}}}
+    \XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus .10em
+  }
+  \IfFontExistsTF{Consolas}{\setmonofont{Consolas}[Ligatures=NoCommon]}
+    {\IfFontExistsTF{Liberation Mono}{\setmonofont{Liberation Mono}}{\setmonofont{Latin Modern Mono}}}
+\else
+  \IfFileExists{xeCJK.sty}{
+    \usepackage{xeCJK}
+    \IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont{Noto Sans CJK SC}}
+      {\setCJKmainfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}}
+    \setmainfont{Latin Modern Sans}
+  }{
+    \IfFontExistsTF{Noto Sans CJK SC}{\setmainfont{Noto Sans CJK SC}
+      \XeTeXlinebreaklocale "zh"\XeTeXlinebreakskip=0pt plus .15em}
+      {\setmainfont{Latin Modern Sans}}
+  }
+\fi
+% Optional coordinates, never printed. Keep each mark inside its target line.
+\newwrite\SheetStream
+\immediate\openout\SheetStream=\jobname.positions
+\newcommand{\sheetmark}[1]{\ifvmode\leavevmode\fi\pdfsavepos
+  \write\SheetStream{#1 \thepage\space \the\pdflastxpos\space \the\pdflastypos\space
+  \number\paperwidth\space \number\paperheight}}
+\definecolor{HeadingInk}{HTML}{000000}
+\definecolor{TermInk}{HTML}{000000}
+\definecolor{CautionInk}{HTML}{000000}
+\definecolor{MarkBg}{HTML}{DADADA}
+\definecolor{CautionBg}{HTML}{EFEFEF}
+\definecolor{FrameInk}{HTML}{555555}
+\definecolor{TableInk}{HTML}{111111}
+\definecolor{CodeKeyword}{HTML}{111111}
+\definecolor{CodeFunction}{HTML}{111111}
+\definecolor{CodeNumber}{HTML}{111111}
+\definecolor{CodeString}{HTML}{111111}
+\definecolor{CodeComment}{HTML}{444444}
+\ifx\SheetTheme\LectureTheme
+  \definecolor{HeadingInk}{HTML}{DD0610}
+  \colorlet{CautionInk}{HeadingInk}
+  \definecolor{MarkBg}{HTML}{FFFF00}
+  \definecolor{CautionBg}{HTML}{FFF5E6}
+  \definecolor{FrameInk}{HTML}{D99725}
+  \definecolor{TableInk}{HTML}{1134A2}
+  \definecolor{CodeKeyword}{HTML}{AC4200}
+  \definecolor{CodeFunction}{HTML}{86199D}
+  \definecolor{CodeNumber}{HTML}{175183}
+  \definecolor{CodeString}{HTML}{137120}
+  \definecolor{CodeComment}{HTML}{535C63}
+\fi
+\ifx\SheetTheme\InkTheme
+  \definecolor{HeadingInk}{HTML}{183D65}
+  \definecolor{TermInk}{HTML}{00675C}
+  \definecolor{CautionInk}{HTML}{933020}
+\fi
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\multicolsep}{0pt}
+\setlength{\tabcolsep}{1.5pt}
+\newlength{\BodyUnit}
+\newlength{\CodeIndent}
+\ifLectureLayout
+  \setlength{\BodyUnit}{\BodySize bp}
+  \setlength{\columnsep}{1.8mm}
+  \setlength{\columnseprule}{0pt}
+  \setlength{\topskip}{\BodyUnit}
+  \newcommand{\sheetfont}{\fontsize{\BodyUnit}{1.075\BodyUnit}\selectfont
+    \lineskip=.25pt\relax}
+  \newcommand{\topic}[1]{\par\Needspace{1.9\baselineskip}\noindent
+    {\color{HeadingInk}\bfseries #1}\nobreak\hspace{.48em}\ignorespaces}
+  \newcommand{\keyterm}[1]{\leavevmode{\setlength{\fboxsep}{0pt}%
+    \colorbox{MarkBg}{\color{TermInk}\bfseries\kern.08em #1\kern.08em}}\kern.18em\ignorespaces}
+  \newcommand{\pitfall}[1]{{\color{CautionInk}\bfseries #1}\kern.3em\ignorespaces}
+\else
+  \setlength{\BodyUnit}{\BodySize pt}
+  \setlength{\columnsep}{2.5mm}
+  \setlength{\columnseprule}{.18pt}
+  \newcommand{\sheetfont}{\fontsize{\BodyUnit}{1.34\BodyUnit}\selectfont}
+  \newcommand{\topic}[1]{\par\Needspace{4\baselineskip}\addvspace{.55\BodyUnit}
+    \hrule height .45pt\nobreak\vskip .2\BodyUnit
+    {\fontsize{1.28\BodyUnit}{1.6\BodyUnit}\selectfont\color{HeadingInk}\bfseries #1\par}\nobreak}
+  \newcommand{\keyterm}[1]{{\fontsize{1.07\BodyUnit}{1.34\BodyUnit}\selectfont\color{TermInk}\bfseries #1}\enspace}
+  \newcommand{\pitfall}[1]{{\color{CautionInk}\bfseries !\enspace #1}\enspace}
+\fi
+\newcommand{\sheetbody}{\sheetfont\settowidth{\CodeIndent}{\texttt{0000}}%
+  \abovedisplayskip=1pt \belowdisplayskip=1pt
+  \abovedisplayshortskip=1pt \belowdisplayshortskip=1pt}
+% Full-width, wrapping caution. The optional first argument sets its label.
+\newcommand{\warningline}[2][易错]{\par\noindent\begingroup
+  \setlength{\fboxsep}{.35pt}%
+  \colorbox{CautionBg}{\parbox[t]{\dimexpr\linewidth-2\fboxsep\relax}{%
+    \raggedright\strut\pitfall{#1}#2\strut}}\par\endgroup}
+\newcommand{\sheetdata}[1]{{\color{TableInk}#1}}
+% Short code lines. The optional argument is a number of four-space indents.
+\newcommand{\pyline}[2][0]{\par\noindent\hspace*{#1\CodeIndent}{\ttfamily #2}\par}
+\newcommand{\pykw}[1]{{\color{CodeKeyword}#1}}
+\newcommand{\pyfn}[1]{{\color{CodeFunction}#1}}
+\newcommand{\pynum}[1]{{\color{CodeNumber}#1}}
+\newcommand{\pystr}[1]{{\color{CodeString}#1}}
+\newcommand{\pycomment}[1]{\hfill{\color{CodeComment}\#\,{\normalfont #1}}}
+\newcommand{\worked}[1]{\par\noindent\begingroup
+  \setlength{\fboxrule}{.32pt}\setlength{\fboxsep}{1pt}%
+  \fcolorbox{FrameInk}{white}{\parbox[t]{\dimexpr\linewidth-2\fboxrule-2\fboxsep\relax}{%
+    \raggedright #1}}\par\endgroup}
+\newenvironment{sheetcols}[1]{\begin{multicols}{#1}\raggedcolumns\raggedright}
+  {\end{multicols}}
+\begin{document}
+\sheetbody
+% BEGIN CONTENT
+\begin{sheetcols}{\SheetColumns}
+\topic{Geometric 等比级数} 首项 \(a\)，公比 \(r\)。\par
+\keyterm{求和} \(\sum_{n=0}^{\infty}ar^n=a/(1-r)\)，\(|r|<1\)。\par
+\warningline{从 \(n=k\) 起算时，首项改为 \(ar^k\)。}
+\topic{Power series 幂级数} 中心 \(c\)，半径 \(0<R<\infty\)。\par
+\keyterm{端点} \(c\pm R\) 分别代回原式检验。\par
+\topic{Function 函数} 默认参数可省略。\par
+\worked{\pyline{\pykw{def} area(w, h=\pynum{2}):}
+\pyline[1]{\pykw{return} w*h}
+\pyline{\pyfn{print}(area(\pynum{3}))\pycomment{6}}}
+\end{sheetcols}
+% END CONTENT
+\end{document}

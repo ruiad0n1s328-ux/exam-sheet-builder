@@ -1,0 +1,20 @@
+% A compact fragment for the three-column default. Compile via build.py.
+\begin{sheetcols}{\SheetColumns}
+\topic{Mean 均值}等权样本 \(x_1,\dots,x_n\)，\(n\ge1\)。\par
+\keyterm{算术平均}\(\bar x=(x_1+\cdots+x_n)/n\)。\par
+\sheetdata{样本 \(2,4,9\) 给出 \(\bar x=15/3=5\)。}\par
+\keyterm{线性变换}若 \(y_i=ax_i+b\)，则 \(\bar y=a\bar x+b\)。\par
+\warningline{合并两组均值时，先按各组样本数加权。}
+\columnbreak
+\topic{Variance 方差}偏差平方和 \(Q=\sum_{i=1}^n(x_i-\bar x)^2\)。\par
+\keyterm{总体}给出全部 \(n\) 个等权值时 \(\sigma^2=Q/n\)。\par
+\keyterm{样本}估计总体方差常用 \(s^2=Q/(n-1)\)，\(n>1\)。\par
+\sheetdata{上例 \(Q=9+1+16=26\)，\(s^2=13\)。}\par
+\warningline{平移不改变方差。乘以 \(a\) 后方差变为原来的 \(a^2\) 倍。}
+\columnbreak
+\topic{Python 计算}非空数列用 \texttt{sum} 和 \texttt{len} 求均值。\par
+\worked{\pyline{xs = [\pynum{2}, \pynum{4}, \pynum{9}]}
+\pyline{m = \pyfn{sum}(xs) / \pyfn{len}(xs)}
+\pyline{q = \pyfn{sum}((x-m)**\pynum{2} \pykw{for} x \pykw{in} xs)}
+\pyline{\pyfn{print}(m, q)\pycomment{5.0  26.0}}}
+\end{sheetcols}

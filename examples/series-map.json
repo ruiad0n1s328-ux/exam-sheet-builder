@@ -1,0 +1,99 @@
+[
+  {
+    "id": "Q1",
+    "topic": "比值法为什么失效？",
+    "source": "自拟练习 Q1",
+    "needs": [
+      "ratio",
+      "limit-one",
+      "p-test"
+    ],
+    "note": "比较 ∑1/n 与 ∑1/n²。两级数的比值极限都是 1。先定位反例，再用 p 级数分别判断。"
+  },
+  {
+    "id": "Q2",
+    "topic": "半径与左右端点",
+    "source": "自拟练习 Q2",
+    "needs": [
+      "power",
+      "radius",
+      "endpoints",
+      "alternating",
+      "p-test"
+    ],
+    "note": "求 ∑(x−2)ⁿ/n 的收敛区间。求出半径后，把两个端点分别代回。左端需要交错判别，右端为调和级数。"
+  },
+  {
+    "id": "Q3",
+    "topic": "误差不超过 0.01",
+    "source": "自拟练习 Q3",
+    "needs": [
+      "alternating",
+      "remainder",
+      "log-interval"
+    ],
+    "note": "用交错调和级数近似 ln 2，求保证误差所需项数。先验单调趋零，再令首个舍弃项不超过误差限。"
+  },
+  {
+    "id": "Q4",
+    "topic": "绝对收敛与条件收敛",
+    "source": "自拟练习 Q4",
+    "needs": [
+      "absolute",
+      "p-test",
+      "alternating"
+    ],
+    "note": "判断 ∑(−1)ⁿ/√n 的敛散性。原级数用交错判别，绝对值级数用 p 级数判断。"
+  },
+  {
+    "id": "Q5",
+    "topic": "有界部分和",
+    "source": "自拟练习 Q5",
+    "needs": [
+      "dirichlet"
+    ],
+    "note": "判断 ∑sin(n)/n 的敛散性。先验证正弦部分和有界，再核对权重单调趋于零。"
+  },
+  {
+    "id": "Q6",
+    "topic": "对数级数与逐项求导",
+    "source": "自拟练习 Q6",
+    "needs": [
+      "expansions",
+      "log-interval",
+      "operations",
+      "bench"
+    ],
+    "note": "将 ln(1+x) 的级数逐项求导，比较区间。求导后的收敛半径不变，但端点要重新检验。"
+  },
+  {
+    "id": "LO1",
+    "topic": "通项判别和比较法",
+    "source": "示例目标 1",
+    "needs": [
+      "term",
+      "bench",
+      "compare"
+    ],
+    "note": "通项趋零仅为必要条件。留意正项比较法的不等号方向。"
+  },
+  {
+    "id": "LO2",
+    "topic": "积分估计余项",
+    "source": "示例目标 2",
+    "needs": [
+      "integral"
+    ],
+    "note": "注意上界和下界的积分起点相差 1。"
+  },
+  {
+    "id": "LO3",
+    "topic": "Dirichlet 与 Abel",
+    "source": "示例目标 3",
+    "needs": [
+      "dirichlet",
+      "abel"
+    ],
+    "note": "前者检查部分和有界，后者要求原级数收敛。"
+  }
+]
